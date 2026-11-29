@@ -1,4 +1,5 @@
 #include <device_drivers/timers.h>
+#include <stdint.h>
 
 void pwm_init(TIM_CHANNEL_TypeDef channel) {
     TIM3 -> CR1 |= 0x80U; // Enable Auto-Reload Preload
@@ -22,14 +23,14 @@ void pwm_init(TIM_CHANNEL_TypeDef channel) {
         default:
             return;
     }
-
-    TIM3 -> CNT |= 0x00U; // Reset counter
-    TIM3 -> PSC = 640U - 1U; // Set prescaler to divide clock by 8000
-    TIM3 -> ARR = 1000U - 1U; // Set auto-reload value for 100 Hz PWM frequency
-    TIM3 -> CCR1 = 500U - 1U; // Set compare value for 50% duty cycle
-    TIM3 -> EGR |= 0x01U; // Generate an update event to reload the prescaler value immediately
 }
 
-void pwm_begin(void) {
+void pwm_begin( uint8_t cycle, uint32_t freq) {
+    TIM3 -> CNT |= 0x00U; // Reset counter
+    TIM3 -> PSC = 64U - 1U; // Set prescaler to divide clock by 8000
+    uint32_t arr_value = CLOCK_1MHZ / freq;
+    TIM3 -> ARR = arr_value - 1U; // Set auto-reload value for 100 Hz PWM frequency
+    TIM3 -> CCR1 = ((arr_value * cycle)/100U) - 1U; // Set compare value for 50% duty cycle
+    TIM3 -> EGR |= 0x01U; // Generate an update event to reload the prescaler value immediately
     TIM3 -> CR1 |= 0x01U; // Enable counter
 }
