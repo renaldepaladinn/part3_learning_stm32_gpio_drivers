@@ -56,7 +56,7 @@ void gpio_init(GPIO_TypeDef * gpio, GPIO_Pin_t pin, GPIO_Mode_t mode, GPIO_Pull_
             gpio -> CRH |= ((uint32_t)(gpio_config << (pin - 8U) * 4U));
             if (mode == INPUT_PULL_UP_DOWN){
                 if (pull == GPIO_PULL_DOWN){
-                    gpio -> ODR |= ~(1U << pin);
+                    gpio -> ODR &= ~(1U << pin);
                 }else if (pull == GPIO_PULL_UP){
                     gpio -> ODR |= (1U << pin);
                 }
@@ -66,7 +66,7 @@ void gpio_init(GPIO_TypeDef * gpio, GPIO_Pin_t pin, GPIO_Mode_t mode, GPIO_Pull_
             gpio -> CRL |= ((uint32_t)(gpio_config << (pin * 4U)));
             if (mode == INPUT_PULL_UP_DOWN){
                 if (pull == GPIO_PULL_DOWN){
-                    gpio -> ODR |= ~(1U << pin);
+                    gpio -> ODR &= ~(1U << pin);
                 }else if (pull == GPIO_PULL_UP){
                     gpio -> ODR |= (1U << pin);
                 }
@@ -78,7 +78,7 @@ void gpio_init(GPIO_TypeDef * gpio, GPIO_Pin_t pin, GPIO_Mode_t mode, GPIO_Pull_
             gpio -> CRH |= ((uint32_t)(gpio_config << (pin - 8U) * 4U));
             if (mode == INPUT_PULL_UP_DOWN){
                 if (pull == GPIO_PULL_DOWN){
-                    gpio -> ODR |= ~(1U << pin);
+                    gpio -> ODR &= ~(1U << pin);
                 }else if (pull == GPIO_PULL_UP){
                     gpio -> ODR |= (1U << pin);
                 }

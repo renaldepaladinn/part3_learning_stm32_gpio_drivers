@@ -5,7 +5,8 @@
 #include <device_drivers/clocks.h>
 #include <stdint.h>
 
-int main (void) {    clocks_64MHz_init();
+int main (void) {    
+    clocks_64MHz_init();
 
     RCC -> APB2ENR |= 0x1D; // Enable Clock for AFIO and GPIOA, GPIOB, GPIOC
     RCC -> APB1ENR |= 0x03U; // Enable Clock for TIM3
@@ -19,7 +20,7 @@ int main (void) {    clocks_64MHz_init();
     gpio_init(GPIOA, GPIO_PIN_1, OUTPUT_10MHZ_GENERAL_PUSH_PULL, GPIO_NO_PULL);
 
     pwm_init(CH1);
-    uint8_t cycle_value = 5;
+    uint8_t cycle_value = 0;
 
     delay_init();
     
@@ -31,13 +32,9 @@ int main (void) {    clocks_64MHz_init();
             gpio_write(GPIOA, GPIO_PIN_1, GPIO_HIGH);
         } else if (button_state_down == GPIO_HIGH && cycle_value > 0U) {
             cycle_value -= 1U;
-
+            gpio_write(GPIOA, GPIO_PIN_1, GPIO_LOW);
         }
         pwm_begin(cycle_value, 1000);
         delay_ms(100);
-        // gpio_write(GPIOA, GPIO_PIN_1, GPIO_HIGH);
-        // delay_us(5000000);
-        // gpio_write(GPIOA, GPIO_PIN_1, GPIO_LOW);
-        // delay_us(5000000);
     }
 }
