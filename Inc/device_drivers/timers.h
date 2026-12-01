@@ -7,14 +7,12 @@
 #define CLOCK_1MHZ 1000000U
 
 typedef enum {
-    CH1 = 0U,
-    CH2,
-    CH3,
-    CH4
+    GPIOA_PIN_6 = 0U,
+    GPIOA_PIN_7,
+    GPIOB_PIN_0,
+    GPIOB_PIN_1
 }TIM_CHANNEL_TypeDef;
 
-
-void pwm_init(TIM_CHANNEL_TypeDef channel); 
-void pwm_begin(uint8_t cycle, uint32_t freq);
+void pwm_begin(TIM_CHANNEL_TypeDef channel,uint8_t cycle, uint32_t freq);
 
 #endif // DEVICE_DRIVERS_TIMERS_H
