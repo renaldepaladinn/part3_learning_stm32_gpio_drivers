@@ -1,5 +1,4 @@
 #include <device_drivers/timers.h>
-#include <stdint.h>
 
 void pwm_begin(TIM_CHANNEL_TypeDef channel, uint8_t cycle, uint32_t freq) {
     TIM3 -> CR1 |= 0x80U; // Enable Auto-Reload Preload
