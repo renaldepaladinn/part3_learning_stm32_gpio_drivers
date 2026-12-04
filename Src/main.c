@@ -6,10 +6,6 @@
 #include <device_drivers/i2c.h>
 #include <stdint.h>
 
-volatile uint8_t TARGET_ADDR = 0x3C;
-volatile uint32_t ACK_NUM;
-volatile uint32_t NACK_NUM;
-
 int main (void) {    
     clocks_64MHz_init();
 

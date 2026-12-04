@@ -1,6 +1,6 @@
 #include <device_drivers/clocks.h>
 
-void clocks_64MHz_init(void) {
+void clocks_64MHz_init() {
     RCC -> CR |= RCC_CR_HSION;
     while (!(RCC -> CR & RCC_CR_HSIRDY));
 
