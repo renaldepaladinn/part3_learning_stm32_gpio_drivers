@@ -23,12 +23,6 @@ int main (void) {
     delay_init();
     
     while (1) {
-        volatile uint8_t ack = i2c_check_address(I2C_PB6_PB7, TARGET_ADDR);
-        if (ack) {
-            ACK_NUM++;
-        } else {
-            NACK_NUM++;
-        }
-        delay_ms(100);
+        uint8_t addr = i2c_scan_bus(I2C_PB6_PB7);
     }
 }
