@@ -1,3 +1,4 @@
+#include "device_drivers/ssd1306.h"
 #include <device_headers/stm32f103xb.h>
 #include <device_drivers/gpio.h>
 #include <device_drivers/timers.h>
@@ -14,11 +15,14 @@ int main (void) {
     AFIO -> MAPR &= 0xF8FFFFFF; // Disable JTAG and enable SWD
     AFIO -> MAPR |= 0x02000000; // Disable JTAG and enable SWD
 
+    gpio_init(GPIOB, GPIO_PIN_6, OUTPUT_50MHZ_AF_OPEN_DRAIN, GPIO_NO_PULL);
+    gpio_init(GPIOB, GPIO_PIN_7, OUTPUT_50MHZ_AF_OPEN_DRAIN, GPIO_NO_PULL);
+
     i2c_init(I2C_PB6_PB7);
 
     delay_init();
+
+    ssd1306_init(I2C_PB6_PB7, 0x3C);
     
-    while (1) {
-        uint8_t addr = i2c_scan_bus(I2C_PB6_PB7);
-    }
+
 }
