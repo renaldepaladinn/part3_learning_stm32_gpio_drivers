@@ -24,6 +24,10 @@ void ssd1306_cmd(I2C_CH_TypeDef channel_driver, uint8_t address_driver, uint8_t 
     i2c_ssd1306_write(channel_driver, address_driver, SSD1306_CMD, cmd_driver);
 }
 
+void ssd1306_data(I2C_CH_TypeDef channel_driver, uint8_t address_driver, uint8_t data_driver) {
+    i2c_ssd1306_write(channel_driver, address_driver, SSD1306_DATA, data_driver);
+}
+
 void i2c_ssd1306_write(I2C_CH_TypeDef channel, uint8_t address, uint8_t control_byte, uint8_t data) {
     I2C_TypeDef *CH_I2C = 0U;
     uint32_t timeout = 100000U;
