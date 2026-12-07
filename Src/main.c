@@ -24,26 +24,21 @@ int main (void) {
 
     ssd1306_init(I2C_PB6_PB7, 0x3C);
     
+    ssd1306_clear();
+    
     ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0x21);
     ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0);
     ssd1306_cmd(I2C_PB6_PB7, 0x3C, 127);
     ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0x22);
     ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0);
     ssd1306_cmd(I2C_PB6_PB7, 0x3C, 7);
-
-    for (uint16_t i = 0; i < 1024; i++) {
-        i2c_ssd1306_write(I2C_PB6_PB7, 0x3C, 0x40, 0x00);
-    }
-    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0x21);
-    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0);
-    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 127);
-    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0x22);
-    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0);
-    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 7);
-    ssd1306_data(I2C_PB6_PB7, 0x3C, 0xFF);
-    ssd1306_data(I2C_PB6_PB7, 0x3C, 0xFF);
-    ssd1306_data(I2C_PB6_PB7, 0x3C, 0xFF);
-    ssd1306_data(I2C_PB6_PB7, 0x3C, 0xFF);
-    ssd1306_data(I2C_PB6_PB7, 0x3C, 0xFF);
+    ssd1306_data(I2C_PB6_PB7, 0x3C, 0xF8);
+    ssd1306_data(I2C_PB6_PB7, 0x3C, 0x0C);
+    ssd1306_data(I2C_PB6_PB7, 0x3C, 0x0A);
+    ssd1306_data(I2C_PB6_PB7, 0x3C, 0x09);
+    ssd1306_data(I2C_PB6_PB7, 0x3C, 0x09);
+    ssd1306_data(I2C_PB6_PB7, 0x3C, 0x0A);
+    ssd1306_data(I2C_PB6_PB7, 0x3C, 0x0C);
+    ssd1306_data(I2C_PB6_PB7, 0x3C, 0xF8);
     
 }

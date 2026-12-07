@@ -107,3 +107,16 @@ void i2c_ssd1306_write(I2C_CH_TypeDef channel, uint8_t address, uint8_t control_
     /*Stop Condition*/
     CH_I2C -> CR1 |= I2C_CR1_STOP;
 }
+
+void ssd1306_clear(void) {
+    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0x21);
+    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0);
+    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 127);
+    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0x22);
+    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 0);
+    ssd1306_cmd(I2C_PB6_PB7, 0x3C, 7);
+
+    for (uint16_t i = 0; i < 1024; i++) {
+        i2c_ssd1306_write(I2C_PB6_PB7, 0x3C, 0x40, 0x00);
+    }
+}
