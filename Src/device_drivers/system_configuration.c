@@ -1,4 +1,4 @@
-#include <device_drivers/clocks.h>
+#include <device_drivers/system_configuration.h>
 
 void clocks_64MHz_init() {
     RCC -> CR |= RCC_CR_HSION;
@@ -22,4 +22,9 @@ void clocks_64MHz_init() {
     RCC -> CFGR |= RCC_CFGR_SW_PLL;
     while ((RCC -> CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL);
 
+}
+
+void jtag_disable(void) {
+    AFIO -> MAPR &= 0xF8FFFFFF; // Disable JTAG and enable SWD
+    AFIO -> MAPR |= 0x02000000; // Disable JTAG and enable SWD
 }

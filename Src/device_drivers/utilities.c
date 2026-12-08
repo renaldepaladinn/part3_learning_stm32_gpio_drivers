@@ -1,6 +1,7 @@
 #include <device_drivers/utilities.h>
 
 void delay_init() {
+    RCC -> APB1ENR |= 0x01U; // Enable Clock for TIM2
     TIM2 -> PSC = 64U-1U; // Set prescaler to divide clock by 8
     TIM2 -> ARR = 0xFFFFU; // Set auto-reload value to maximum
     TIM2 -> CNT = 0U; // Reset counter

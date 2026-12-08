@@ -23,7 +23,7 @@ set(PROJECT_NAME part3_learning_stm32_gpio_drivers)
 # Create an executable object type
 add_executable(${PROJECT_NAME}
   Src/device_drivers/timers.c
-  Src/device_drivers/clocks.c
+  Src/device_drivers/system_configuration.c
   Src/device_drivers/i2c.c
   Src/device_drivers/ssd1306.c)
 

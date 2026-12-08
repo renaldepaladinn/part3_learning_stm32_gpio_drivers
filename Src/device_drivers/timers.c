@@ -1,6 +1,7 @@
 #include <device_drivers/timers.h>
 
 void pwm_begin(TIM_CHANNEL_TypeDef channel, uint8_t cycle, uint32_t freq) {
+    RCC -> APB1ENR |= 0x02U; // Enable Clock for TIM3
     TIM3 -> CR1 |= 0x80U; // Enable Auto-Reload Preload
     switch (channel) {
         case GPIOA_PIN_6:
