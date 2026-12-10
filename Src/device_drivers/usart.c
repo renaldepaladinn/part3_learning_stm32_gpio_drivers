@@ -51,3 +51,39 @@ void usart_send(USART_CH_TypeDef channel, char msg) {
     CH_USART -> DR = msg;
     while(!(CH_USART -> SR & USART_SR_TC));
 }
+
+char usart_receive(USART_CH_TypeDef channel) {
+    USART_TypeDef *CH_USART = 0U;
+    switch (channel) {
+        case USART1_PA9_PA10:
+            CH_USART = USART1;
+            break;
+        case USART2_PA2_PA3:
+            CH_USART = USART2;
+            break;
+        case USART3_PB10_PB11:
+            CH_USART = USART3;
+            break;
+    }
+    while(!(CH_USART -> SR & USART_SR_RXNE));
+    return ((char)CH_USART -> DR);
+}
+
+void usart_print(USART_CH_TypeDef channel, char *str) {
+    USART_TypeDef *CH_USART = 0U;
+    switch (channel) {
+        case USART1_PA9_PA10:
+            CH_USART = USART1;
+            break;
+        case USART2_PA2_PA3:
+            CH_USART = USART2;
+            break;
+        case USART3_PB10_PB11:
+            CH_USART = USART3;
+            break;
+    }
+    while (*str != '\0') {
+        usart_send(channel, *str);
+        str++;
+    }
+}

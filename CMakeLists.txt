@@ -26,7 +26,8 @@ add_executable(${PROJECT_NAME}
   Src/device_drivers/system_configuration.c
   Src/device_drivers/i2c.c
   Src/device_drivers/ssd1306.c
-  Inc/device_drivers/usart.h)
+  Inc/device_drivers/usart.h
+  Src/device_drivers/interrupts.c)
 
 # Include additional CMake files for flags, components, and files
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/flags.cmake)
