@@ -5,6 +5,7 @@
 #include <device_drivers/utilities.h>
 #include <device_drivers/system_configuration.h>
 #include <device_drivers/i2c.h>
+#include <device_drivers/usart.h>
 #include <stdint.h>
 
 int main (void) {    
@@ -12,22 +13,22 @@ int main (void) {
     RCC -> APB2ENR |= 0x1D; // Enable Clock for AFIO and GPIOA, GPIOB, GPIOC
     jtag_disable();
 
-    gpio_init(GPIOB, GPIO_PIN_6, OUTPUT_50MHZ_AF_OPEN_DRAIN, GPIO_NO_PULL);
-    gpio_init(GPIOB, GPIO_PIN_7, OUTPUT_50MHZ_AF_OPEN_DRAIN, GPIO_NO_PULL);
-
-    i2c_init(I2C_PB6_PB7);
+    gpio_init(GPIOA, GPIO_PIN_6, OUTPUT_10MHZ_GENERAL_PUSH_PULL, GPIO_NO_PULL);
 
     delay_init();
 
-    ssd1306_init(I2C_PB6_PB7, 0x3C);
-    
-    ssd1306_clear(I2C_PB6_PB7, 0x3C);
-    
-    ssd1306_clear_buffer();
+    usart_init(USART1_PA9_PA10, 9600);
 
-    ssd1306_draw_pixel(63, 31);
-    ssd1306_draw_pixel(64, 32);
-    ssd1306_draw_pixel(0, 0);
-    ssd1306_draw_pixel(1, 1);
-    ssd1306_update(I2C_PB6_PB7, 0x3C);
+    while (1) {
+        char temp = usart_receive(USART1_PA9_PA10);
+        usart_print(USART1_PA9_PA10, "Received: ");
+        usart_send(USART1_PA9_PA10, temp);
+        usart_print(USART1_PA9_PA10, "\r\n");
+        if (temp == 'h') {
+            gpio_write(GPIOA, GPIO_PIN_6, GPIO_HIGH);
+        } else if (temp == 'l') {
+            gpio_write(GPIOA, GPIO_PIN_6, GPIO_LOW);
+        }
+    }
+ 
 }

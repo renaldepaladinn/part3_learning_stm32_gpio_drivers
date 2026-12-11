@@ -1,3 +1,4 @@
+#include "device_drivers/gpio.h"
 #include "device_headers/stm32f103xb.h"
 #include <device_drivers/usart.h>
 #include <stdint.h>
@@ -7,26 +8,26 @@ void usart_init(USART_CH_TypeDef channel, uint32_t baudrate) {
     switch (channel) {
         case USART1_PA9_PA10:
             gpio_init(GPIOA, GPIO_PIN_9, OUTPUT_50MHZ_AF_PUSH_PULL, GPIO_NO_PULL); // TX
-            gpio_init(GPIOA, GPIO_PIN_10, OUTPUT_50MHZ_AF_PUSH_PULL, GPIO_NO_PULL); // RX
+            gpio_init(GPIOA, GPIO_PIN_10, INPUT_FLOATING, GPIO_NO_PULL); // RX
             RCC -> APB2ENR |= RCC_APB2ENR_USART1EN; // Enable USART1 clock
             CH_USART = USART1;
             break;
         case USART2_PA2_PA3:
             gpio_init(GPIOA, GPIO_PIN_2, OUTPUT_50MHZ_AF_PUSH_PULL, GPIO_NO_PULL); // TX
-            gpio_init(GPIOA, GPIO_PIN_3, OUTPUT_50MHZ_AF_PUSH_PULL, GPIO_NO_PULL); // RX
+            gpio_init(GPIOA, GPIO_PIN_3, INPUT_FLOATING, GPIO_NO_PULL); // RX
             RCC -> APB1ENR |= RCC_APB1ENR_USART2EN; // Enable USART2 clock
             CH_USART = USART2;
             break;
         case USART3_PB10_PB11:
             gpio_init(GPIOB, GPIO_PIN_10, OUTPUT_50MHZ_AF_PUSH_PULL, GPIO_NO_PULL); // TX
-            gpio_init(GPIOB, GPIO_PIN_11, OUTPUT_50MHZ_AF_PUSH_PULL, GPIO_NO_PULL); // RX
+            gpio_init(GPIOB, GPIO_PIN_11, INPUT_FLOATING, GPIO_NO_PULL); // RX
             RCC -> APB1ENR |= RCC_APB1ENR_USART3EN; // Enable USART3 clock
             CH_USART = USART3;
             break;
     }
     CH_USART -> CR1 = USART_CR1_UE | USART_CR1_TE | USART_CR1_RE;
-    CH_USART -> CR1 |= ~(USART_CR1_M);  
-    CH_USART -> CR2 |= ~(USART_CR2_STOP_0);
+    CH_USART -> CR1 &= ~(USART_CR1_M);  
+    CH_USART -> CR2 &= ~(USART_CR2_STOP_0);
     CH_USART -> CR3 = USART_CR3_DMAT | USART_CR3_DMAR;
     float usartdiv = (float)(64000000/(16.0f * baudrate));
     uint16_t mantissa = (uint16_t)(usartdiv);

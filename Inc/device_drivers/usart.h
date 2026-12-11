@@ -13,5 +13,7 @@ typedef enum {
 
 void usart_init(USART_CH_TypeDef channel, uint32_t baudrate);
 void usart_send(USART_CH_TypeDef channel, char msg);
+char usart_receive(USART_CH_TypeDef channel);
+void usart_print(USART_CH_TypeDef channel, char *str);
 
 #endif // DEVICE_DRIVERS_USART_H
