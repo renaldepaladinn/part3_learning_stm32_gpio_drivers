@@ -5,6 +5,16 @@
 #include <device_headers/stm32f103xb.h>
 
 typedef enum {
+    GPIO_A = 0U,
+    GPIO_B,
+    GPIO_C,
+    GPIO_D,
+    GPIO_E,
+    GPIO_F,
+    GPIO_G
+}GPIO_Port_t;
+
+typedef enum {
     GPIO_PIN_0 = 0U,
     GPIO_PIN_1,
     GPIO_PIN_2,

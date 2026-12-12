@@ -1,3 +1,4 @@
+#include "device_headers/cmsis_gcc.h"
 #include <device_drivers/ssd1306.h>
 #include <device_headers/stm32f103xb.h>
 #include <device_drivers/gpio.h>
@@ -13,22 +14,14 @@ int main (void) {
     RCC -> APB2ENR |= 0x1D; // Enable Clock for AFIO and GPIOA, GPIOB, GPIOC
     jtag_disable();
 
+    gpio_init(GPIOA, GPIO_PIN_0, INPUT_PULL_UP_DOWN, GPIO_PULL_DOWN);
     gpio_init(GPIOA, GPIO_PIN_6, OUTPUT_10MHZ_GENERAL_PUSH_PULL, GPIO_NO_PULL);
+    gpio_init(GPIOA, GPIO_PIN_7, OUTPUT_10MHZ_GENERAL_PUSH_PULL, GPIO_NO_PULL);
 
-    delay_init();
-
-    usart_init(USART1_PA9_PA10, 9600);
-
+    gpio_write(GPIOA, GPIO_PIN_6, GPIO_LOW);
+    gpio_write(GPIOA, GPIO_PIN_7, GPIO_HIGH);
     while (1) {
-        char temp = usart_receive(USART1_PA9_PA10);
-        usart_print(USART1_PA9_PA10, "Received: ");
-        usart_send(USART1_PA9_PA10, temp);
-        usart_print(USART1_PA9_PA10, "\r\n");
-        if (temp == 'h') {
-            gpio_write(GPIOA, GPIO_PIN_6, GPIO_HIGH);
-        } else if (temp == 'l') {
-            gpio_write(GPIOA, GPIO_PIN_6, GPIO_LOW);
-        }
+        __WFI();
     }
  
 }
