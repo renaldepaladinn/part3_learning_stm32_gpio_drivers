@@ -1,4 +1,4 @@
-#include "device_headers/cmsis_gcc.h"
+#include <device_drivers/interrupts.h>
 #include <device_drivers/ssd1306.h>
 #include <device_headers/stm32f103xb.h>
 #include <device_drivers/gpio.h>
@@ -20,6 +20,8 @@ int main (void) {
 
     gpio_write(GPIOA, GPIO_PIN_6, GPIO_LOW);
     gpio_write(GPIOA, GPIO_PIN_7, GPIO_HIGH);
+
+    exti_init(GPIO_A, GPIO_PIN_0, RISE_TRIG);
     while (1) {
         __WFI();
     }
