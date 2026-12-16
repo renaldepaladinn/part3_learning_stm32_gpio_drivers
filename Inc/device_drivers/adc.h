@@ -4,6 +4,7 @@
 #include "device_drivers/gpio.h"
 #include <stdint.h>
 #include <device_headers/stm32f103xb.h>
+#include <device_drivers/utilities.h>
 
 void adc_init(void);
 void single_mode(GPIO_Port_t gpio, GPIO_Pin_t pin);  
