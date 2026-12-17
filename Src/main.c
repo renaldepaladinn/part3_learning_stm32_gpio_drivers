@@ -15,11 +15,9 @@ int main (void) {
     RCC -> APB2ENR |= 0x1D; // Enable Clock for AFIO and GPIOA, GPIOB, GPIOC
     jtag_disable();
     delay_init();
-    adc_init();
-    gpio_init(GPIOA, GPIO_PIN_0, INPUT_ANALOG, GPIO_NO_PULL);
-    single_mode(GPIO_A, GPIO_PIN_0);
+    spi_init();
     while (1) {
-        uint32_t value_adc = adc_read();
+
     }
  
 }
