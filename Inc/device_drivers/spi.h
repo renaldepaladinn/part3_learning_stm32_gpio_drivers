@@ -11,6 +11,6 @@ typedef enum {
 }SPI_Type_t;
 
 void spi_init(SPI_Type_t type);
-
+void spi_tx_8bit(SPI_Type_t type, uint8_t data);
 
 #endif // DEVICE_DRIVERS_SPI_H
