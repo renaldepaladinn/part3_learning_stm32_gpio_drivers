@@ -1,3 +1,4 @@
+#include <device_drivers/mcp2515.h>
 #include <device_drivers/spi.h>
 #include <device_drivers/interrupts.h>
 #include <device_drivers/ssd1306.h>
@@ -26,7 +27,11 @@ int main (void) {
     delay_init();
     spi_init(SPI_1);
     while (1) {
-        spi_tx_8bit(SPI_1, 0x5A);
-    }
+        mcp2515_reset();
+        delay_ms(10);
+        uint8_t canstat = mcp2515_read(0x0E);
  
+        
+
+    }
 }

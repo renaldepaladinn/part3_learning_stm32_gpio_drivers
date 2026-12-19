@@ -29,7 +29,8 @@ add_executable(${PROJECT_NAME}
   Inc/device_drivers/usart.h
   Src/device_drivers/interrupts.c
   Inc/device_drivers/adc.h
-  Src/device_drivers/spi.c)
+  Src/device_drivers/spi.c
+  Src/device_drivers/mcp2515.c)
 
 # Include additional CMake files for flags, components, and files
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/flags.cmake)
